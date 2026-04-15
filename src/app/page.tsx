@@ -1,6 +1,32 @@
 'use client';
 
+import { useState } from 'react';
+
 export default function Home() {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus('loading');
+    
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      
+      if (res.ok) {
+        setStatus('success');
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
+  }
+
   return (
     <div className="min-h-screen bg-zinc-950 text-white font-sans">
       {/* Header */}
@@ -129,19 +155,32 @@ export default function Home() {
                 导 Notion、Buffer 等
               </li>
             </ul>
-            <form className="space-y-3" action="#early-access">
-              <input 
-                type="email" 
-                placeholder="your@email.com" 
-                className="w-full px-4 py-3 bg-zinc-950 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
-              />
-              <button 
-                type="submit" 
-                className="w-full py-4 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
-              >
-                Join Early Access
-              </button>
-            </form>
+            {status === 'success' ? (
+              <div className="text-center py-4">
+                <p className="text-violet-400 font-semibold">Check your inbox! Welcome to Castnote.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-3">
+                <input 
+                  type="email" 
+                  placeholder="your@email.com" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="w-full px-4 py-3 bg-zinc-950 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
+                />
+                <button 
+                  type="submit" 
+                  disabled={status === 'loading'}
+                  className="w-full py-4 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors disabled:opacity-50"
+                >
+                  {status === 'loading' ? 'Joining...' : 'Join Early Access'}
+                </button>
+                {status === 'error' && (
+                  <p className="text-red-400 text-sm text-center">Something went wrong. Try again.</p>
+                )}
+              </form>
+            )}
             <p className="text-zinc-500 text-xs text-center mt-4">
               今天注册，今天开始用 · 不需要信用卡
             </p>
