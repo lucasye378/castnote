@@ -1,35 +1,44 @@
-import { Resend } from 'resend';
+import { NextRequest, NextResponse } from 'next/server';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const RESEND_API_KEY = process.env.RESEND_API_KEY || 're_NY4UmU9H_4TPptcXDTchdD5EQovtdugpP';
 
-export async function POST(request: Request) {
+export async function POST(req: NextRequest) {
   try {
-    const { email } = await request.json();
+    const { email } = await req.json();
     
-    if (!email) {
-      return Response.json({ error: 'Email required' }, { status: 400 });
+    if (!email || !email.includes('@')) {
+      return NextResponse.json({ error: 'Valid email required' }, { status: 400 });
     }
 
-    await resend.emails.send({
-      from: 'Castnote <hello@castnote.ai>',
-      to: email,
-      subject: 'Welcome to Castnote — Your early access is ready',
-      html: `
-        <h1>Welcome to Castnote!</h1>
-        <p>You're on the early access list. Here's what happens next:</p>
-        <ol>
-          <li>Visit <a href="https://podcast-repurposer-brown.vercel.app">your Castnote dashboard</a></li>
-          <li>Upload your first podcast episode</li>
-          <li>Get your Twitter thread in 60 seconds</li>
-        </ol>
-        <p>Your early access price: <strong>$19/month</strong> (locked in forever, goes to $29 after launch).</p>
-        <p>Questions? Reply to this email.</p>
-      `,
+    // Send welcome email via Resend
+    const resendRes = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: 'Castnote <onboarding@resend.dev>',
+        to: email,
+        subject: 'Welcome to Castnote! 🎙️',
+        html: `
+          <h1>Welcome to Castnote!</h1>
+          <p>You're on the list for early access to the podcast → Twitter thread tool.</p>
+          <p>We'll send you updates when we launch.</p>
+          <p>- The Castnote Team</p>
+        `,
+      }),
     });
 
-    return Response.json({ success: true });
-  } catch (error) {
-    console.error('Resend error:', error);
-    return Response.json({ error: 'Failed to send email' }, { status: 500 });
+    if (!resendRes.ok) {
+      const error = await resendRes.text();
+      console.error('Resend error:', error);
+      return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
+    }
+
+    return NextResponse.json({ success: true });
+  } catch (error: any) {
+    console.error('Subscribe error:', error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

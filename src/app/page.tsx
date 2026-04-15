@@ -43,13 +43,13 @@ export default function Home() {
           For podcasters, by podcasters
         </div>
         <h1 className="text-5xl md:text-6xl font-bold tracking-tight leading-tight mb-6">
-          把一期播客变成<br />
-          <span className="text-zinc-400">10 条 Twitter，不需要手动改写</span>
+          Turn one podcast episode into<br />
+          <span className="text-zinc-400">10 Twitter threads, no manual rewriting</span>
         </h1>
         <p className="text-xl text-zinc-400 max-w-2xl mx-auto mb-10">
-          上传你的播客音频，Castnote 在 60 秒内生成完整的 Twitter 线程——每一期变成 10 条有结构的推文，可以直接发布。
+          Upload your podcast audio, Castnote generates a complete Twitter thread in 60 seconds — every episode becomes 10 shareable tweets, ready to post.
           <br /><br />
-          省下 2 小时。把这时间拿去做下一期内容。
+          Save 2 hours. Use that time for your next episode.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="#early-access" className="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-colors text-lg">
@@ -72,44 +72,44 @@ export default function Home() {
             <div className="w-16 h-16 bg-zinc-900 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-zinc-800">
               <span className="text-2xl">📤</span>
             </div>
-            <h3 className="font-semibold mb-2">1. 上传音频</h3>
-            <p className="text-zinc-400 text-sm">拖拽上传或粘贴链接。30 分钟的播客，60 秒转录完成。</p>
+            <h3 className="font-semibold mb-2">1. Upload Audio</h3>
+            <p className="text-zinc-400 text-sm">Drag and drop or paste a link. A 30-minute podcast transcribes in 60 seconds.</p>
           </div>
           <div className="text-center">
             <div className="w-16 h-16 bg-zinc-900 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-zinc-800">
               <span className="text-2xl">✨</span>
             </div>
-            <h3 className="font-semibold mb-2">2. AI 生成</h3>
-            <p className="text-zinc-400 text-sm">Castnote 自动识别这一期最值得传播的观点，生成 10 条推文，结构清晰，可直接发布。</p>
+            <h3 className="font-semibold mb-2">2. AI Generation</h3>
+            <p className="text-zinc-400 text-sm">Castnote identifies the most shareable moments from your episode and generates 10 tweets with a clear structure, ready to post.</p>
           </div>
           <div className="text-center">
             <div className="w-16 h-16 bg-zinc-900 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-zinc-800">
               <span className="text-2xl">📋</span>
             </div>
-            <h3 className="font-semibold mb-2">3. 一键复制，发布</h3>
-            <p className="text-zinc-400 text-sm">不需要手动整理。不需要 copy-paste。每条推文都已经调整好格式和长度。</p>
+            <h3 className="font-semibold mb-2">3. Copy & Publish</h3>
+            <p className="text-zinc-400 text-sm">No manual formatting. No copy-paste. Every tweet is pre-formatted for length and structure.</p>
           </div>
         </div>
       </section>
 
-      {/* Who It's For */}
+      {/* Who It&apos;s For */}
       <section className="px-8 py-20 max-w-4xl mx-auto">
         <h2 className="text-3xl font-bold text-center mb-12">Who It&apos;s For</h2>
         <div className="grid md:grid-cols-3 gap-6">
           <div className="bg-zinc-900 rounded-2xl p-6 border border-zinc-800">
             <div className="text-3xl mb-4">🎙️</div>
-            <h3 className="font-semibold mb-2">职业播客主</h3>
-            <p className="text-zinc-400 text-sm">每周更新，有 sponsors，时间就是金钱。一个工具替代整个内容团队的外包费用。</p>
+            <h3 className="font-semibold mb-2">Pro Podcasters</h3>
+            <p className="text-zinc-400 text-sm">Weekly episodes, sponsors, time is money. One tool replaces your entire content team's outsourcing costs.</p>
           </div>
           <div className="bg-zinc-900 rounded-2xl p-6 border border-zinc-800">
             <div className="text-3xl mb-4">🎙️</div>
-            <h3 className="font-semibold mb-2">半职业播客</h3>
-            <p className="text-zinc-400 text-sm">有全职工作，播客是副业。2 小时变成 60 秒，这是你唯一需要的工具。</p>
+            <h3 className="font-semibold mb-2">Side Hustlers</h3>
+            <p className="text-zinc-400 text-sm">Full-time job, podcast on the side. 2 hours down to 60 seconds — this is the only tool you need.</p>
           </div>
           <div className="bg-zinc-900 rounded-2xl p-6 border border-zinc-800">
             <div className="text-3xl mb-4">📊</div>
-            <h3 className="font-semibold mb-2">内容营销团队</h3>
-            <p className="text-zinc-400 text-sm">为品牌做播客，需要多平台内容资产。批量处理，每期成本降到最低。</p>
+            <h3 className="font-semibold mb-2">Content Teams</h3>
+            <p className="text-zinc-400 text-sm">Producing podcasts for brands, need multi-platform content assets. Batch process, lowest cost per episode.</p>
           </div>
         </div>
       </section>
@@ -134,25 +134,25 @@ export default function Home() {
                 <svg className="w-5 h-5 text-violet-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
-                无限次转换
+                Unlimited conversions
               </li>
               <li className="flex items-center gap-3">
                 <svg className="w-5 h-5 text-violet-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
-                Twitter 线程 + LinkedIn + Newsletter
+                Twitter threads + LinkedIn + Newsletter
               </li>
               <li className="flex items-center gap-3">
                 <svg className="w-5 h-5 text-violet-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
-                你的声音，不是通用 AI 语气
+                Your voice, not generic AI
               </li>
               <li className="flex items-center gap-3">
                 <svg className="w-5 h-5 text-violet-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
-                导 Notion、Buffer 等
+                Export to Notion, Buffer, and more
               </li>
             </ul>
             {status === 'success' ? (
@@ -182,7 +182,7 @@ export default function Home() {
               </form>
             )}
             <p className="text-zinc-500 text-xs text-center mt-4">
-              今天注册，今天开始用 · 不需要信用卡
+              Sign up today, start using today · No credit card required
             </p>
           </div>
         </div>
@@ -193,20 +193,20 @@ export default function Home() {
         <h2 className="text-3xl font-bold text-center mb-12">FAQ</h2>
         <div className="space-y-6">
           <div className="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
-            <h3 className="font-semibold mb-2">输出质量怎么样？</h3>
-            <p className="text-zinc-400 text-sm">Castnote 生成的 Twitter 线程只需要微调，不需要重写。我们用经过验证的 LLM 针对播客内容调优——不是通用 AI 写手的模糊输出。</p>
+            <h3 className="font-semibold mb-2">How&apos;s the output quality?</h3>
+            <p className="text-zinc-400 text-sm">Castnote-generated Twitter threads need minimal editing — not a full rewrite. We fine-tuned our LLM specifically for podcast content, not generic AI writing.</p>
           </div>
           <div className="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
-            <h3 className="font-semibold mb-2">支持哪些播客平台？</h3>
-            <p className="text-zinc-400 text-sm">支持直接上传音频文件（mp3, m4a, wav）。RSS 链接支持 Coming Soon。</p>
+            <h3 className="font-semibold mb-2">Which podcast platforms are supported?</h3>
+            <p className="text-zinc-400 text-sm">Direct audio file upload (mp3, m4a, wav). RSS link support coming soon.</p>
           </div>
           <div className="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
-            <h3 className="font-semibold mb-2">一天能用多少次？</h3>
-            <p className="text-zinc-400 text-sm">Early Access 用户每天无限次转换。免费试用每天 1 次。</p>
+            <h3 className="font-semibold mb-2">How many generations per day?</h3>
+            <p className="text-zinc-400 text-sm">Early Access users get unlimited conversions. Free tier: 1 generation per day.</p>
           </div>
           <div className="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
-            <h3 className="font-semibold mb-2">我的音频数据安全吗？</h3>
-            <p className="text-zinc-400 text-sm">音频只用于生成内容，不会被存储或分享。</p>
+            <h3 className="font-semibold mb-2">Is my audio data safe?</h3>
+            <p className="text-zinc-400 text-sm">Audio is only used for content generation. It&apos;s never stored or shared.</p>
           </div>
         </div>
       </section>
