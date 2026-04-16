@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY || 're_NY4UmU9H_4TPptcXDTchdD5EQovtdugpP';
 const FROM_EMAIL = process.env.FROM_EMAIL || 'Castnote <hello@castnote.company>';
+const RESEND_AUDIENCE_ID = process.env.RESEND_AUDIENCE_ID || '25c944a7-0a79-4236-bd73-cfde6b54c734';
 
 export async function POST(req: NextRequest) {
   try {
@@ -36,6 +37,19 @@ export async function POST(req: NextRequest) {
       console.error('Resend error:', error);
       return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
     }
+
+    // Add to Resend audience for signup tracking
+    await fetch(
+      `https://api.resend.com/audiences/${RESEND_AUDIENCE_ID}/contacts`,
+      {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${RESEND_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      }
+    );
 
     return NextResponse.json({ success: true });
   } catch (error: any) {
