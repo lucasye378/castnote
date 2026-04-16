@@ -33,9 +33,10 @@ export async function POST(req: NextRequest) {
     });
 
     if (!resendRes.ok) {
-      const error = await resendRes.text();
-      console.error('Resend error:', error);
-      return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
+      const errorText = await resendRes.text();
+      console.error('Resend email send failed:', resendRes.status, errorText);
+      console.error('FROM_EMAIL used:', FROM_EMAIL);
+      return NextResponse.json({ error: `Email failed: ${errorText}` }, { status: 500 });
     }
 
     // Add to Resend audience for signup tracking
