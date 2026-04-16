@@ -1,11 +1,31 @@
 import { NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
 
 export const runtime = 'nodejs';
 
+async function getSupabaseClient() {
+  const { createClient } = await import('@supabase/supabase-js');
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return null;
+  return createClient(url, key);
+}
+
 export async function GET() {
   try {
-    // Fetch all events from the last 30 days
+    const supabase = await getSupabaseClient();
+
+    if (!supabase) {
+      return NextResponse.json({
+        success: true,
+        counts: { signup: 0, upload: 0, payment: 0 },
+        uploadRate: 0,
+        paymentRate: 0,
+        timeline: {},
+        totalEvents: 0,
+        isMockData: true,
+      });
+    }
+
     const thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
@@ -17,38 +37,22 @@ export async function GET() {
 
     if (error) throw error;
 
-    // Aggregate counts
-    const counts = {
-      signup: 0,
-      upload: 0,
-      payment: 0,
-    };
-
+    const counts = { signup: 0, upload: 0, payment: 0 };
     const timeline: Record<string, typeof counts> = {};
 
     for (const event of events ?? []) {
       const type = event.event_type as keyof typeof counts;
-      if (type in counts) {
-        counts[type]++;
-      }
+      if (type in counts) counts[type]++;
 
-      // Group by day for timeline
       const day = event.created_at?.split('T')[0] ?? 'unknown';
-      if (!timeline[day]) {
-        timeline[day] = { signup: 0, upload: 0, payment: 0 };
-      }
-      if (type in timeline[day]) {
-        timeline[day][type]++;
-      }
+      if (!timeline[day]) timeline[day] = { signup: 0, upload: 0, payment: 0 };
+      if (type in timeline[day]) (timeline[day] as Record<string, number>)[type]++;
     }
 
-    // Calculate conversion rates
     const uploadRate = counts.signup > 0
-      ? Math.round((counts.upload / counts.signup) * 100)
-      : 0;
+      ? Math.round((counts.upload / counts.signup) * 100) : 0;
     const paymentRate = counts.upload > 0
-      ? Math.round((counts.payment / counts.upload) * 100)
-      : 0;
+      ? Math.round((counts.payment / counts.upload) * 100) : 0;
 
     return NextResponse.json({
       success: true,
@@ -58,8 +62,7 @@ export async function GET() {
       timeline,
       totalEvents: events?.length ?? 0,
     });
-  } catch (error) {
-    // Return mock data if Supabase not configured yet
+  } catch {
     return NextResponse.json({
       success: true,
       counts: { signup: 0, upload: 0, payment: 0 },

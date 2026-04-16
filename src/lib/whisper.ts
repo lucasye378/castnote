@@ -4,16 +4,15 @@ export interface TranscriptionResult {
   text: string;
 }
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 export async function transcribeAudio(
   file: File,
 ): Promise<TranscriptionResult> {
-  if (!process.env.OPENAI_API_KEY) {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) {
     throw new Error('OPENAI_API_KEY is not configured');
   }
+
+  const openai = new OpenAI({ apiKey });
 
   const arrayBuffer = await file.arrayBuffer();
   const buffer = Buffer.from(arrayBuffer);

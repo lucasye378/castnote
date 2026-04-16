@@ -6,16 +6,15 @@ export interface TwitterThread {
   tweets: string[];
 }
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 export async function generateTwitterThread(
   transcript: string,
 ): Promise<TwitterThread> {
-  if (!process.env.OPENAI_API_KEY) {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) {
     throw new Error('OPENAI_API_KEY is not configured');
   }
+
+  const openai = new OpenAI({ apiKey });
 
   const systemPrompt = `You are a social media expert who transforms podcast transcripts into compelling Twitter threads.
 
@@ -54,18 +53,15 @@ Rules:
 }
 
 function parseTweets(raw: string): string[] {
-  // Split on blank lines between tweets, then clean up each tweet
   const blocks = raw
     .split(/\n\s*\n/)
     .map((block) => block.trim())
     .filter(Boolean);
 
-  // If we got a clean split, return as-is (up to TWEET_COUNT)
   if (blocks.length >= TWEET_COUNT) {
     return blocks.slice(0, TWEET_COUNT);
   }
 
-  // Fallback: split on tweet number pattern like "1/10", "2/10"
   const pattern = /(?=\d+\/\d+\s)/;
   const parts = raw
     .split(pattern)
@@ -76,6 +72,5 @@ function parseTweets(raw: string): string[] {
     return parts.slice(0, TWEET_COUNT);
   }
 
-  // Return whatever we have
   return blocks.length > 0 ? blocks : [raw];
 }
