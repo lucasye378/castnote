@@ -64,6 +64,28 @@ export default function Home() {
         </p>
       </section>
 
+      {/* Who It&apos;s For */}
+      <section className="px-8 py-20 max-w-4xl mx-auto">
+        <h2 className="text-3xl font-bold text-center mb-12">Who It&apos;s For</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="bg-zinc-900 rounded-2xl p-6 border border-zinc-800">
+            <div className="text-3xl mb-4">🎙️</div>
+            <h3 className="font-semibold mb-2">Pro Podcasters</h3>
+            <p className="text-zinc-400 text-sm">Weekly episodes, sponsors, time is money. One tool replaces your entire content team&apos;s outsourcing costs.</p>
+          </div>
+          <div className="bg-zinc-900 rounded-2xl p-6 border border-zinc-800">
+            <div className="text-3xl mb-4">🎙️</div>
+            <h3 className="font-semibold mb-2">Side Hustlers</h3>
+            <p className="text-zinc-400 text-sm">Full-time job, podcast on the side. 2 hours down to 60 seconds — this is the only tool you need.</p>
+          </div>
+          <div className="bg-zinc-900 rounded-2xl p-6 border border-zinc-800">
+            <div className="text-3xl mb-4">📊</div>
+            <h3 className="font-semibold mb-2">Content Teams</h3>
+            <p className="text-zinc-400 text-sm">Producing podcasts for brands, need multi-platform content assets. Batch process, lowest cost per episode.</p>
+          </div>
+        </div>
+      </section>
+
       {/* Sample Output */}
       <section className="px-8 py-16 max-w-3xl mx-auto">
         <p className="text-zinc-500 text-sm text-center mb-6">Sample output — 25-min podcast episode, 60 seconds to generate</p>
@@ -116,28 +138,6 @@ export default function Home() {
             </div>
             <h3 className="font-semibold mb-2">3. Copy & Publish</h3>
             <p className="text-zinc-400 text-sm">No manual formatting. No copy-paste. Every tweet is pre-formatted for length and structure.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Who It&apos;s For */}
-      <section className="px-8 py-20 max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-12">Who It&apos;s For</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          <div className="bg-zinc-900 rounded-2xl p-6 border border-zinc-800">
-            <div className="text-3xl mb-4">🎙️</div>
-            <h3 className="font-semibold mb-2">Pro Podcasters</h3>
-            <p className="text-zinc-400 text-sm">Weekly episodes, sponsors, time is money. One tool replaces your entire content team's outsourcing costs.</p>
-          </div>
-          <div className="bg-zinc-900 rounded-2xl p-6 border border-zinc-800">
-            <div className="text-3xl mb-4">🎙️</div>
-            <h3 className="font-semibold mb-2">Side Hustlers</h3>
-            <p className="text-zinc-400 text-sm">Full-time job, podcast on the side. 2 hours down to 60 seconds — this is the only tool you need.</p>
-          </div>
-          <div className="bg-zinc-900 rounded-2xl p-6 border border-zinc-800">
-            <div className="text-3xl mb-4">📊</div>
-            <h3 className="font-semibold mb-2">Content Teams</h3>
-            <p className="text-zinc-400 text-sm">Producing podcasts for brands, need multi-platform content assets. Batch process, lowest cost per episode.</p>
           </div>
         </div>
       </section>
