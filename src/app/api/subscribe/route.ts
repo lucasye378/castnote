@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY || 're_NY4UmU9H_4TPptcXDTchdD5EQovtdugpP';
+const FROM_EMAIL = process.env.FROM_EMAIL || 'Castnote <hello@castnote.company>';
 
 export async function POST(req: NextRequest) {
   try {
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'Castnote <onboarding@resend.dev>',
+        from: FROM_EMAIL,
         to: email,
         subject: 'Welcome to Castnote! 🎙️',
         html: `
