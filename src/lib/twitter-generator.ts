@@ -25,8 +25,9 @@ Rules:
 - Tweet 1: A strong hook that makes people stop scrolling
 - Tweets 2-${TWEET_COUNT - 1}: Cover the core insights from the podcast
 - Tweet ${TWEET_COUNT}: A memorable conclusion or call-to-action
-- Tone: Conversational and human, never robotic or generic
-- Capture the speaker's authentic voice and perspective
+- Tone: Write like a sharp individual with a real point of view — not a content marketing team. Think: what would a smart person actually say on Twitter?
+- Avoid: corporate language, generic wisdom, filler phrases, "In today's fast-paced world"
+- Capture the speaker's authentic voice and specific insights
 - Separate each tweet with a blank line
 - Output ONLY the tweets, no extra commentary`;
 

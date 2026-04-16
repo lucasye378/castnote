@@ -44,12 +44,12 @@ export default function Home() {
         </div>
         <h1 className="text-5xl md:text-6xl font-bold tracking-tight leading-tight mb-6">
           Turn one podcast episode into<br />
-          <span className="text-zinc-400">10 Twitter threads, no manual rewriting</span>
+          <span className="text-zinc-400">10 Twitter threads, 60 seconds to draft</span>
         </h1>
         <p className="text-xl text-zinc-400 max-w-2xl mx-auto mb-10">
-          Upload your podcast audio, Castnote generates a complete Twitter thread in 60 seconds — every episode becomes 10 shareable tweets, ready to post.
+          Upload your podcast audio, Castnote generates a Twitter thread draft in 60 seconds. 5 minutes of editing, then post.
           <br /><br />
-          Save 2 hours. Use that time for your next episode.
+          Not magic. Not perfect. But saves 2 hours.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="#early-access" className="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-colors text-lg">
@@ -142,6 +142,25 @@ export default function Home() {
         </div>
       </section>
 
+      {/* vs Castmagic */}
+      <section className="px-8 py-16 max-w-3xl mx-auto">
+        <h2 className="text-3xl font-bold text-center mb-8">vs the Alternatives</h2>
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="bg-zinc-900 rounded-xl p-5 border border-zinc-800">
+            <h3 className="font-semibold mb-3 text-zinc-400">Castmagic</h3>
+            <p className="text-zinc-400 text-sm">$29/mo. Generic output. You still edit everything.</p>
+          </div>
+          <div className="bg-zinc-900 rounded-xl p-5 border border-zinc-800">
+            <h3 className="font-semibold mb-3 text-zinc-400">ChatGPT</h3>
+            <p className="text-zinc-400 text-sm">$20/mo. No podcast knowledge. Every prompt is manual.</p>
+          </div>
+          <div className="bg-violet-900/30 rounded-xl p-5 border border-violet-700">
+            <h3 className="font-semibold mb-3 text-violet-300">Castnote</h3>
+            <p className="text-zinc-300 text-sm">$19/mo. Podcast-native. Draft in 60 seconds.</p>
+          </div>
+        </div>
+      </section>
+
       {/* Pricing */}
       <section id="early-access" className="px-8 py-20 max-w-4xl mx-auto">
         <h2 className="text-3xl font-bold text-center mb-4">Early Access Pricing</h2>
@@ -225,8 +244,8 @@ export default function Home() {
             <p className="text-zinc-400 text-sm">Castnote-generated Twitter threads need minimal editing — not a full rewrite. We fine-tuned our LLM specifically for podcast content, not generic AI writing.</p>
           </div>
           <div className="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
-            <h3 className="font-semibold mb-2">Which podcast platforms are supported?</h3>
-            <p className="text-zinc-400 text-sm">Direct audio file upload (mp3, m4a, wav). RSS link support coming soon.</p>
+            <h3 className="font-semibold mb-2">Why not just use ChatGPT?</h3>
+            <p className="text-zinc-400 text-sm">You could paste your transcript into ChatGPT — but you&apos;d get generic tweets that sound like everyone else&apos;s. Castnote is fine-tuned on podcast content: it understands speaker dynamics, extracts specific quotes, and formats for Twitter threading automatically. 5 minutes vs 45 minutes.</p>
           </div>
           <div className="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
             <h3 className="font-semibold mb-2">How many generations per day?</h3>
