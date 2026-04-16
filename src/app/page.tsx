@@ -64,6 +64,34 @@ export default function Home() {
         </p>
       </section>
 
+      {/* Sample Output */}
+      <section className="px-8 py-16 max-w-3xl mx-auto">
+        <p className="text-zinc-500 text-sm text-center mb-6">Sample output — 25-min podcast episode, 60 seconds to generate</p>
+        <div className="space-y-4">
+          <div className="bg-zinc-900 rounded-xl p-5 border border-zinc-800">
+            <p className="text-zinc-300 text-sm leading-relaxed">
+              <span className="text-zinc-500 font-mono text-xs mr-2">1/10</span>
+              Tired of feeling overwhelmed? Let&apos;s dive into how AI can actually save time for knowledge workers! Today I chat with Sarah Chen, founder of ProductiveAI, who&apos;s been testing AI tools for 3 years.
+            </p>
+          </div>
+          <div className="bg-zinc-900 rounded-xl p-5 border border-zinc-800">
+            <p className="text-zinc-300 text-sm leading-relaxed">
+              <span className="text-zinc-500 font-mono text-xs mr-2">6/10</span>
+              Want a specific example? Think about meeting notes. Instead of spending 45 minutes writing them up, imagine uploading a recording and getting a summary with action items in minutes. That&apos;s AI as infrastructure, not novelty.
+            </p>
+          </div>
+          <div className="bg-zinc-900 rounded-xl p-5 border border-zinc-800">
+            <p className="text-zinc-300 text-sm leading-relaxed">
+              <span className="text-zinc-500 font-mono text-xs mr-2">10/10</span>
+              Go find that ONE task stealing your time and replace it this week. Your future self will thank you. #Productivity #AI
+            </p>
+          </div>
+        </div>
+        <p className="text-zinc-500 text-xs text-center mt-4">
+          Draft quality — 2-3 min editing to post. vs 2 hours from scratch.
+        </p>
+      </section>
+
       {/* How It Works */}
       <section id="how-it-works" className="px-8 py-20 max-w-4xl mx-auto">
         <h2 className="text-3xl font-bold text-center mb-12">How It Works</h2>
