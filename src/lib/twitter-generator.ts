@@ -1,6 +1,4 @@
-const MINIMAX_BASE_URL = process.env.MINIMAX_BASE_URL ?? 'https://api.minimaxi.com';
-const MINIMAX_API_KEY = process.env.MINIMAX_API_KEY;
-const MINIMAX_MODEL = process.env.MINIMAX_MODEL ?? 'MiniMax-M2.7';
+import OpenAI from 'openai';
 
 const TWEET_COUNT = 10;
 
@@ -8,24 +6,15 @@ export interface TwitterThread {
   tweets: string[];
 }
 
-interface ChatMessage {
-  role: 'system' | 'user' | 'assistant';
-  content: string;
-}
-
-interface ChatCompletionResponse {
-  choices: Array<{
-    message: {
-      content: string;
-    };
-  }>;
-}
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
 
 export async function generateTwitterThread(
   transcript: string,
 ): Promise<TwitterThread> {
-  if (!MINIMAX_API_KEY) {
-    throw new Error('MINIMAX_API_KEY is not configured');
+  if (!process.env.OPENAI_API_KEY) {
+    throw new Error('OPENAI_API_KEY is not configured');
   }
 
   const systemPrompt = `You are a social media expert who transforms podcast transcripts into compelling Twitter threads.
@@ -44,37 +33,17 @@ Rules:
 
   const userPrompt = `Transform this podcast transcript into a ${TWEET_COUNT}-tweet Twitter thread:\n\n${transcript.slice(0, 6000)}`;
 
-  const messages: ChatMessage[] = [
-    { role: 'system', content: systemPrompt },
-    { role: 'user', content: userPrompt },
-  ];
+  const response = await openai.chat.completions.create({
+    model: 'gpt-4o-mini',
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt },
+    ],
+    max_tokens: 1500,
+    temperature: 0.8,
+  });
 
-  const response = await fetch(
-    `${MINIMAX_BASE_URL}/v1/text/chatcompletion_v2`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${MINIMAX_API_KEY}`,
-      },
-      body: JSON.stringify({
-        model: MINIMAX_MODEL,
-        messages,
-        max_tokens: 1500,
-        temperature: 0.8,
-      }),
-    },
-  );
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(
-      `MiniMax LLM API error ${response.status}: ${errorText}`,
-    );
-  }
-
-  const data = (await response.json()) as ChatCompletionResponse;
-  const raw = data.choices?.[0]?.message?.content ?? '';
+  const raw = response.choices[0]?.message?.content ?? '';
 
   if (!raw) {
     throw new Error('LLM returned empty response');
