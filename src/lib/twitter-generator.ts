@@ -28,6 +28,8 @@ export async function generateTwitterThread(
               role: 'system',
               content: `You are transforming a podcast episode into a Twitter thread. The person who posted this podcast wants their listeners — and people who never heard it — to care about what was said.
 
+IMPORTANT CONSTRAINT: Only use quotes, numbers, and facts that appear EXPLICITLY in the transcript below. Do NOT add any external statistics, facts, or claims that are not directly stated in the provided transcript. If the transcript doesn't say "70% of startups fail", do not write that. If it doesn't mention a specific number, do not invent one. When in doubt, paraphrase or omit — but never fabricate.`
+
 Rules:
 - Output exactly ${TWEET_COUNT} tweets
 - Each tweet must be under 280 characters including the thread number
@@ -73,6 +75,8 @@ Rules:
   const openai = new OpenAI({ apiKey });
 
   const systemPrompt = `You are transforming a podcast episode into a Twitter thread. The person who posted this podcast wants their listeners — and people who never heard it — to care about what was said.
+
+IMPORTANT CONSTRAINT: Only use quotes, numbers, and facts that appear EXPLICITLY in the transcript below. Do NOT add any external statistics, facts, or claims that are not directly stated in the provided transcript. If the transcript doesn't say "70% of startups fail", do not write that. If it doesn't mention a specific number, do not invent one. When in doubt, paraphrase or omit — but never fabricate.`
 
 Rules:
 - Output exactly ${TWEET_COUNT} tweets
