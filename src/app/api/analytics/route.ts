@@ -1,29 +1,16 @@
 import { NextResponse } from 'next/server';
+import Stripe from 'stripe';
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY || 're_NY4UmU9H_4TPptcXDTchdD5EQovtdugpP';
 const RESEND_AUDIENCE_ID = process.env.RESEND_AUDIENCE_ID || '25c944a7-0a79-4236-bd73-cfde6b54c734';
 
-export const runtime = 'nodejs';
-
-async function getResendContactsCount(): Promise<number> {
-  try {
-    const res = await fetch(
-      `https://api.resend.com/audiences/${RESEND_AUDIENCE_ID}/contacts?limit=1`,
-      {
-        headers: { Authorization: `Bearer ${RESEND_API_KEY}` },
-        next: { revalidate: 60 }, // cache 60s
-      }
-    );
-    if (!res.ok) return 0;
-    const data = await res.json();
-    // Resend doesn't return total count directly, but we can estimate from has_more
-    // If has_more is false and data is [], count is 0
-    // We need to call with limit=0 to get count - actually let's try a different approach
-    return Array.isArray(data.data) ? data.data.length : 0;
-  } catch {
-    return 0;
-  }
+function getStripe(): Stripe {
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) throw new Error('STRIPE_SECRET_KEY not configured');
+  return new Stripe(key);
 }
+
+export const runtime = 'nodejs';
 
 async function getResendContacts(): Promise<{signup: number}> {
   try {
@@ -38,48 +25,67 @@ async function getResendContacts(): Promise<{signup: number}> {
     const data = await res.json();
     const contacts = Array.isArray(data.data) ? data.data : [];
     const hasMore = data.has_more === true;
-    
-    // If has_more is true, there are more than 100
-    // For MVP, return the count we can see (not accurate but actionable)
     return { signup: hasMore ? 100 : contacts.length };
   } catch {
     return { signup: 0 };
   }
 }
 
+async function getStripePayments(): Promise<{payment: number; paymentAmount: number}> {
+  try {
+    const stripe = getStripe();
+    const sessions = await stripe.checkout.sessions.list({
+      limit: 100,
+      created: {
+        gte: Math.floor((Date.now() - 30 * 24 * 60 * 60 * 1000) / 1000),
+      },
+    });
+    // Filter to paid sessions only
+    const paidSessions = sessions.data.filter(s => s.payment_status === 'paid');
+    const payment = paidSessions.length;
+    const paymentAmount = paidSessions.reduce((sum, s) => sum + (s.amount_total || 0), 0);
+    return { payment, paymentAmount };
+  } catch (err) {
+    console.error('Stripe payments fetch failed:', err);
+    return { payment: 0, paymentAmount: 0 };
+  }
+}
+
 export async function GET() {
   try {
-    // Try Resend for signup count
     const { signup } = await getResendContacts();
+    const { payment, paymentAmount } = await getStripePayments();
 
-    // upload and payment data still require Pierce's Supabase events table
-    // Return 0 for now with a flag indicating data source
     return NextResponse.json({
       success: true,
       counts: {
         signup,
-        upload: 0,
-        payment: 0,
+        upload: 0, // still needs Supabase events
+        payment,
       },
       uploadRate: 0,
-      paymentRate: 0,
-      timeline: {},
+      paymentRate: signup > 0 ? (payment / signup) * 100 : 0,
+      paymentAmount,
       totalEvents: signup,
       signupSource: 'resend',
-      note: signup === 0 
+      paymentSource: 'stripe_api',
+      note: payment > 0
+        ? `${payment} payments ($${(paymentAmount / 100).toFixed(0)}) from Stripe`
+        : signup === 0
         ? 'No signups yet — cold outreach just sent'
-        : `${signup} signups from Resend`,
+        : 'No payments yet',
     });
-  } catch {
+  } catch (err) {
+    console.error('Analytics error:', err);
     return NextResponse.json({
       success: true,
       counts: { signup: 0, upload: 0, payment: 0 },
       uploadRate: 0,
       paymentRate: 0,
-      timeline: {},
       totalEvents: 0,
       signupSource: 'error',
-      note: 'Could not fetch signup data',
+      paymentSource: 'error',
+      note: 'Could not fetch analytics data',
     });
   }
 }

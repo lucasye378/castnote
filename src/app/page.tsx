@@ -6,12 +6,17 @@ export default function Home() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
+  // Capture UTM source from URL on page load
+  const utmSource = typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search).get('utm_source') || 'direct'
+    : 'direct';
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus('loading');
     
     try {
-      const res = await fetch('/api/subscribe', {
+      const res = await fetch(`/api/subscribe?utm_source=${encodeURIComponent(utmSource)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
@@ -93,19 +98,25 @@ export default function Home() {
           <div className="bg-zinc-900 rounded-xl p-5 border border-zinc-800">
             <p className="text-zinc-300 text-sm leading-relaxed">
               <span className="text-zinc-500 font-mono text-xs mr-2">1/10</span>
-              Tired of feeling overwhelmed? Let&apos;s dive into how AI can actually save time for knowledge workers! Today I chat with Sarah Chen, founder of ProductiveAI, who&apos;s been testing AI tools for 3 years.
+              &quot;I turned down $2M from a VC last year. Here's exactly why I did it and what happened next.&quot; — this is how my conversation with indie maker @jackcorridor started. I genuinely didn't expect to find his reasoning this compelling.
             </p>
           </div>
           <div className="bg-zinc-900 rounded-xl p-5 border border-zinc-800">
             <p className="text-zinc-300 text-sm leading-relaxed">
-              <span className="text-zinc-500 font-mono text-xs mr-2">6/10</span>
-              Want a specific example? Think about meeting notes. Instead of spending 45 minutes writing them up, imagine uploading a recording and getting a summary with action items in minutes. That&apos;s AI as infrastructure, not novelty.
+              <span className="text-zinc-500 font-mono text-xs mr-2">4/10</span>
+              He said something that stuck: &quot;VC money is expensive not because of the equity you give up. It's expensive because of the timeline they need you to hit." That pressure changes every decision you make — who you hire, what you build, when you launch.
+            </p>
+          </div>
+          <div className="bg-zinc-900 rounded-xl p-5 border border-zinc-800">
+            <p className="text-zinc-300 text-sm leading-relaxed">
+              <span className="text-zinc-500 font-mono text-xs mr-2">8/10</span>
+              He launched his solo SaaS 18 months ago. No team, no office, no investors. He's doing $40K/mo now. Not because he figured out some growth hack — because he could move at the speed of his own decisions instead of a board's.
             </p>
           </div>
           <div className="bg-zinc-900 rounded-xl p-5 border border-zinc-800">
             <p className="text-zinc-300 text-sm leading-relaxed">
               <span className="text-zinc-500 font-mono text-xs mr-2">10/10</span>
-              Go find that ONE task stealing your time and replace it this week. Your future self will thank you. #Productivity #AI
+              The question isn't whether you can raise. It's what taking money will quietly demand from you — in exchange for something you might not have needed in the first place.
             </p>
           </div>
         </div>

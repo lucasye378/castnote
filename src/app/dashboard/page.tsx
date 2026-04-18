@@ -56,8 +56,13 @@ function FunnelBar({ from, to, label }: { from: number; to: number; label: strin
 export default function DashboardPage() {
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [checkoutStatus, setCheckoutStatus] = useState<string | null>(null);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get('checkout');
+    if (status) setCheckoutStatus(status);
+
     fetch('/api/analytics')
       .then((r) => r.json())
       .then((d) => {
@@ -93,6 +98,17 @@ export default function DashboardPage() {
               ⚠️ Showing placeholder data — Supabase events table not ready yet.
               Pierce is building it now.
             </p>
+          </div>
+        )}
+
+        {checkoutStatus === 'success' && (
+          <div className="mb-6 bg-green-50 border border-green-200 rounded-lg px-4 py-3">
+            <p className="text-green-700 text-sm font-medium">Payment successful! Welcome to Castnote Early Access.</p>
+          </div>
+        )}
+        {checkoutStatus === 'canceled' && (
+          <div className="mb-6 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
+            <p className="text-amber-700 text-sm">Checkout canceled. You can upgrade anytime.</p>
           </div>
         )}
 
@@ -165,6 +181,24 @@ export default function DashboardPage() {
               <p className="text-sm text-gray-400 mt-1">
                 {data.counts.payment} × $19 Early Access
               </p>
+            </div>
+
+            {/* Upgrade CTA */}
+            <div className="bg-gradient-to-br from-violet-600 to-indigo-700 rounded-xl p-8 mt-8 text-white">
+              <h2 className="text-xl font-bold mb-2">Start earning from signups</h2>
+              <p className="text-violet-100 text-sm mb-6">
+                Connect Stripe to accept $19/mo Early Access payments. Takes 5 minutes.
+              </p>
+              <button
+                onClick={() => {
+                  const email = prompt('Enter your email:');
+                  if (!email) return;
+                  window.location.href = `https://buy.stripe.com/test_5kQcN435K9tAgQG9H2gUM00?prefilled_email=${encodeURIComponent(email)}&redirect=true`;
+                }}
+                className="px-6 py-3 bg-white text-violet-700 font-semibold rounded-lg hover:bg-violet-50 transition-colors"
+              >
+                Connect Stripe & Start Earning
+              </button>
             </div>
           </>
         ) : (

@@ -39,7 +39,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: `Email failed: ${errorText}` }, { status: 500 });
     }
 
-    // Add to Resend audience for signup tracking
+    // Capture utm_source from query param if present
+    const url = new URL(req.url);
+    const utmSource = url.searchParams.get('utm_source') || 'unknown';
+
+    // Add to Resend audience for signup tracking with source
     await fetch(
       `https://api.resend.com/audiences/${RESEND_AUDIENCE_ID}/contacts`,
       {
@@ -48,7 +52,10 @@ export async function POST(req: NextRequest) {
           'Authorization': `Bearer ${RESEND_API_KEY}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({
+          email,
+          metadata: { utm_source: utmSource },
+        }),
       }
     );
 
