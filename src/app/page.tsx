@@ -11,9 +11,29 @@ export default function Home() {
     ? new URLSearchParams(window.location.search).get('utm_source') || 'direct'
     : 'direct';
 
+  // Track funnel events
+  async function trackEvent(eventName: string, properties?: Record<string, string>) {
+    try {
+      await fetch('/api/analytics/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          event: eventName,
+          utm_source: utmSource,
+          ...properties,
+        }),
+      });
+    } catch {
+      // Silently fail - tracking should not break UX
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus('loading');
+    
+    // Track signup attempt
+    await trackEvent('cta_early_access_click', { email_domain: email.split('@')[1] || 'unknown' });
     
     try {
       const res = await fetch(`/api/subscribe?utm_source=${encodeURIComponent(utmSource)}`, {
@@ -24,11 +44,14 @@ export default function Home() {
       
       if (res.ok) {
         setStatus('success');
+        await trackEvent('signup_success', { email_domain: email.split('@')[1] || 'unknown' });
       } else {
         setStatus('error');
+        await trackEvent('signup_error', { email_domain: email.split('@')[1] || 'unknown' });
       }
     } catch {
       setStatus('error');
+      await trackEvent('signup_error', { email_domain: email.split('@')[1] || 'unknown' });
     }
   }
 
@@ -57,10 +80,10 @@ export default function Home() {
           Not magic. Not perfect. But saves 2 hours.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="#early-access" className="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-colors text-lg">
+          <a href="#early-access" onClick={() => trackEvent('hero_get_early_access_click')} className="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-colors text-lg">
             Get Early Access
           </a>
-          <a href="#how-it-works" className="px-8 py-4 border border-zinc-700 text-white font-semibold rounded-full hover:bg-zinc-900 transition-colors text-lg">
+          <a href="#how-it-works" onClick={() => trackEvent('see_how_it_works_click')} className="px-8 py-4 border border-zinc-700 text-white font-semibold rounded-full hover:bg-zinc-900 transition-colors text-lg">
             See How It Works
           </a>
         </div>
