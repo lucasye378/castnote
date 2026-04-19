@@ -49,9 +49,14 @@ export async function POST(req: NextRequest) {
   const landingUrl = url.searchParams.get('landing_url') || undefined;
 
   let email: string;
+  let rssUrl: string | undefined;
+  let isDemoRequest = false;
+
   try {
     const body = await req.json();
     email = body.email;
+    rssUrl = body.rss_url;
+    isDemoRequest = body.demo_request === true;
     if (!email || !email.includes('@')) {
       return NextResponse.json({ error: 'Valid email required' }, { status: 400 });
     }
@@ -126,7 +131,7 @@ export async function POST(req: NextRequest) {
 
   // Log successful signup
   await sendFunnelEvent({
-    event: 'signup_success',
+    event: isDemoRequest ? 'demo_request_success' : 'signup_success',
     email,
     timestamp,
     utm_source: utmSource,
@@ -135,7 +140,19 @@ export async function POST(req: NextRequest) {
     referrer: referer,
     landing_url: landingUrl || url.origin,
     user_agent: userAgent,
+    ...(rssUrl ? { rss_url: rssUrl } : {}),
   });
+
+  // Log demo request separately for tracking
+  if (isDemoRequest) {
+    console.log('[DEMO_REQUEST]', JSON.stringify({
+      email,
+      rss_url: rssUrl,
+      timestamp,
+      utm_source: utmSource,
+      referrer,
+    }));
+  }
 
   return NextResponse.json({ success: true });
 }
