@@ -167,7 +167,7 @@ export default function Home() {
           </div>
           <div className="bg-violet-900/30 rounded-xl p-5 border border-violet-700">
             <h3 className="font-semibold mb-3 text-violet-300">Castnote</h3>
-            <p className="text-zinc-300 text-sm">$19/mo. Podcast-native. Draft in 60 seconds.</p>
+            <p className="text-zinc-300 text-sm">$9/mo. Podcast-native. Draft in 60 seconds.</p>
           </div>
         </div>
       </section>
@@ -184,8 +184,8 @@ export default function Home() {
               Early Access
             </div>
             <div className="text-center mb-6">
-              <div className="text-5xl font-bold mb-2">$19<span className="text-xl text-zinc-400">/mo</span></div>
-              <p className="text-zinc-400 text-sm">Then $29/month after launch</p>
+              <div className="text-5xl font-bold mb-2">$9<span className="text-xl text-zinc-400">/mo</span></div>
+              <p className="text-zinc-400 text-sm">Then $19/month after launch</p>
             </div>
             <ul className="space-y-3 mb-8 text-sm">
               <li className="flex items-center gap-3">
